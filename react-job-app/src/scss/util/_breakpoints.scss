@@ -1,0 +1,28 @@
+@use 'functions' as f;
+
+// 640px, 768px, 1024px, 1440px
+$breakpoints-up: (
+  'medium1': f.rem(640),
+  'mdlrg1': f.rem(768),
+  'large1': f.rem(1024),
+  'xlarge1': f.rem(1440),
+);
+
+// 699.98px, 1023.98px, 1339.98px
+$breakpoints-down: (
+  'small1': f.rem(639.98),
+  'medium1': f.rem(1023.98),
+  'large1': f.rem(1339.98),
+);
+
+@mixin breakpoint($size) {
+  @media (min-width: map-get($breakpoints-up, $size)) {
+    @content;
+  }
+}
+
+@mixin breakpoint-down($size) {
+  @media (max-width: map-get($breakpoints-down, $size)) {
+    @content;
+  }
+}

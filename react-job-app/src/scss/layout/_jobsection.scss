@@ -1,0 +1,149 @@
+.job-container {
+    margin: auto;
+    padding: 1.5rem; // py-6 px-6
+}
+
+.job-back-link {
+    color: #667eea; // text-indigo-500
+    display: flex;
+    align-items: center;
+
+    .back-link-icon {
+        margin-right: 0.5rem; // mr-2
+    }
+
+    &:hover {
+        color: #5a67d8; // hover:text-indigo-600
+    }
+}
+
+.jobsection-section {
+    background-color: #ebf4ff; // bg-indigo-50
+    padding: 2.5rem 1.5rem; // py-10 px-6
+
+    .job-content-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem; // gap-6
+
+        @media (min-width: 768px) {
+            grid-template-columns: 70% 30%; // md:grid-cols-70/30
+        }
+
+        .jobsection-details {
+            .jobsection-header {
+                background-color: white;
+                padding: 1.5rem; // p-6
+                border-radius: 0.5rem; // rounded-lg
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); // shadow-md
+                text-align: center;
+                margin-bottom: 1.5rem;
+
+                @media (min-width: 768px) {
+                    text-align: left;
+                }
+
+                .jobsection-type {
+                    color: #a0aec0; // text-gray-500
+                    margin-bottom: 1rem; // mb-4
+                }
+
+                h1 {
+                    font-size: 1.875rem; // text-3xl
+                    font-weight: bold;
+                    margin-bottom: 1rem; // mb-4
+                }
+
+                .jobsection-location {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: var(--text-orange-700); // text-orange-700
+
+                    @media (min-width: 768px) {
+                        justify-content: flex-start;
+                    }
+
+                    .fa-map-icon {
+                        margin-right: 0.5rem; // mr-2
+                        font-size: 1rem; // text-lg
+                    }
+                }
+            }
+
+            .jobsection-description {
+                background-color: white;
+                padding: 1.5rem; // p-6
+                border-radius: 0.5rem; // rounded-lg
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); // shadow-md
+                margin-top: 1.5rem; // mt-6
+
+                h3 {
+                    color: #434190; // text-indigo-800
+                    font-size: 1.125rem; // text-lg
+                    font-weight: bold;
+                    margin-bottom: 1.5rem; // mb-6
+                }
+
+                p {
+                    margin-bottom: 1rem; // mb-4
+                }
+            }
+        }
+
+        .job-sidebar {
+
+            .job-company-info,
+            .job-manage-job {
+                background-color: white;
+                padding: 1.5rem; // p-6
+                border-radius: 0.5rem; // rounded-lg
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); // shadow-md
+                margin-top: 1.5rem; // mt-6
+
+                h3 {
+                    font-size: 1.25rem; // text-xl
+                    font-weight: bold;
+                    margin-bottom: 1.5rem; // mb-6
+                }
+
+                .job-contact-info {
+                    background-color: #ebf4ff; // bg-indigo-100
+                    padding: 0.5rem; // p-2
+                    font-weight: bold;
+                    margin-bottom: 0.5rem; // my-2
+                }
+
+                .job-btn-edit,
+                .job-btn-delete {
+                    display: block;
+                    text-align: center;
+                    font-weight: bold;
+                    padding: 0.5rem 1rem; // py-2 px-4
+                    border-radius: 9999px; // rounded-full
+                    margin-top: 1rem; // mt-4
+                    width: 100%;
+                    text-decoration: none;
+                }
+
+                .job-btn-edit {
+                    background-color: #667eea; // bg-indigo-500
+                    color: white;
+
+                    &:hover {
+                        background-color: #5a67d8; // hover:bg-indigo-600
+                    }
+                }
+
+                .job-btn-delete {
+                    background-color: #f56565; // bg-red-500
+                    color: white;
+
+                    &:hover {
+                        background-color: #e53e3e; // hover:bg-red-600
+                    }
+                }
+            }
+        }
+    }
+}

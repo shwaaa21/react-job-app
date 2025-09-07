@@ -1,0 +1,98 @@
+@use '../util' as u;
+
+nav {
+    background-color: var(--bg-indigo-700);
+    /* bg-indigo-700 */
+    border-bottom: 1px solid var(--bg-indigo-500);
+    /* border-indigo-500 */
+}
+
+.container {
+    margin: 0 auto;
+    max-width: u.rem(1280);
+    /* max-w-7xl */
+    padding-left: u.rem(8);
+    /* px-2 */
+    padding-right: u.rem(8);
+    /* px-2 */
+
+    @include u.breakpoint(medium1) {
+        padding-left: u.rem(24); // sm:px-6
+        padding-right: u.rem(24); // sm:px-6
+    }
+
+    @include u.breakpoint(large1) {
+        padding-left: u.rem(32); // lg:px-8
+        padding-right: u.rem(32); // lg:px-8
+    }
+}
+
+.nav-inner {
+    display: flex;
+    height: u.rem(80); // h-20
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo-container {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+
+    @include u.breakpoint(mdlrg1) {
+        justify-content: flex-start;
+    }
+}
+
+.logo {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    margin-right: u.rem(16); // mr-4
+
+    img {
+        height: u.rem(40); // h-10
+        width: auto;
+    }
+
+    span {
+        display: none;
+        color: var(--white-color);
+        font-size: 1.5rem; // text-2xl
+        font-weight: bold;
+        margin-left: u.rem(8); // ml-2
+
+        @include u.breakpoint(mdlrg1) {
+            display: block;
+        }
+    }
+}
+
+.nav-links {
+    margin-left: auto; // md:ml-auto
+
+    &-inner {
+        display: flex;
+        gap: u.rem(8); // space-x-2
+    }
+
+    .link-styles {
+        color: var(--white-color);
+        background-color: var(--background-color);
+        border-radius: u.rem(4); // rounded-md
+        padding: u.rem(8) u.rem(12); // px-3 py-2
+        text-decoration: none;
+
+        &_active {
+            @extend .link-styles;
+            background-color: var(--bg-gray-900);
+            color: var(--white-color);
+        }
+
+        &:hover {
+            background-color: var(--bg-gray-900); // hover:bg-gray-900
+            color: var(--white-color);
+        }
+    }
+}

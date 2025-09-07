@@ -1,0 +1,73 @@
+@use '../util' as u;
+
+.developers-employers-section {
+    padding: u.rem(16) 0; // py-4
+
+    .container-xl {
+        max-width: u.rem(1280); // container-xl
+        margin: 0 auto; // m-auto
+        padding: 0 u.rem(16); // p-4
+
+        @include u.breakpoint(medium1) {
+            padding: 0 u.rem(32); // lg:container
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr; // grid-cols-1
+            gap: u.rem(16); // gap-4
+            padding: u.rem(16); // p-4
+            border-radius: u.rem(16); // rounded-lg
+
+            @include u.breakpoint(mdlrg1) {
+                grid-template-columns: 1fr 1fr; // md:grid-cols-2
+            }
+
+            .developer-box,
+            .employer-box {
+                padding: u.rem(24); // p-6
+                border-radius: u.rem(16); // rounded-lg
+                box-shadow: 0 u.rem(4) u.rem(6) rgba(0, 0, 0, 0.1); // shadow-md
+
+                h2 {
+                    font-size: 1.5rem; // text-2xl
+                    font-weight: bold;
+                    margin-bottom: u.rem(8);
+                }
+
+                p {
+                    margin: u.rem(8) 0 u.rem(16); // mt-2 mb-4
+                }
+
+                .link-styles {
+                    display: inline-block;
+                    background-color: black;
+                    color: var(--white-color);
+                    border-radius: u.rem(8); // rounded-lg
+                    padding: u.rem(8) u.rem(16); // px-4 py-2
+                    text-decoration: none;
+
+                    &:hover {
+                        background-color: var(--bg-gray-700); // hover:bg-gray-700
+                    }
+                }
+            }
+
+            .employer-box {
+                background-color: var(--bg-indigo-100); // bg-indigo-100
+
+                .link-styles {
+                    background-color: var(--bg-indigo-500); // bg-indigo-500
+
+                    &:hover {
+                        background-color: var(--bg-indigo-600); // hover:bg-indigo-600
+                    }
+                }
+            }
+
+            .developer-box {
+                background-color: var(--bg-gray-100); // bg-gray-100
+            }
+        }
+    }
+}
